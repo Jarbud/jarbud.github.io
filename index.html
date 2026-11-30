@@ -7,233 +7,467 @@
 <meta name="description" content="Portofolio Fajar Budi Kurniawan, web developer PHP/Laravel di Malang: perbaikan bug, proyek, dan riwayat kerja.">
 <meta property="og:title" content="Fajar Budi Kurniawan, Web Developer PHP/Laravel">
 <meta property="og:description" content="Perbaikan bug, proyek Laravel, dan riwayat kerja.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2312352b'/><path d='M8 11h16M8 21h16M16 13v16' stroke='%237fe0b4' stroke-width='3.4' transform='translate(0 -2)'/></svg>">
+<meta name="theme-color" content="#ffffff">
+<script>
+{
+  const r = document.documentElement;
+  let t = null;
+  try { t = localStorage.getItem('tema'); } catch (e) {}
+  r.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.classList.add('js');
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232b59d9'/><rect x='6' y='6' width='9' height='9' rx='2' fill='%23fff'/><rect x='17' y='6' width='9' height='9' rx='2' fill='%23ff9d8f'/><rect x='6' y='17' width='9' height='9' rx='2' fill='%239db6f7'/><rect x='17' y='17' width='9' height='9' rx='2' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* VOICE occasion, a portfolio that moves
+   IDEA a running system that breaks and gets repaired while you watch
+   PICTURE a field of tiles: red ones are bugs, a repairer turns them blue
+   COLOUR neutral ground and ink, one blue accent; red only for bugs
+   TYPE Anybody (variable width, moves with the pointer) + Instrument Sans
+   LAYOUT headline top, tile field full-bleed below; phone the same, stacked */
 :root{
-  color-scheme:light dark;
-  --bg:#f3f6f5; --panel:#fff; --ink:#13221d; --soft:#51625b; --line:#d3dcd8;
-  --accent:#0a6a4c; --add:#dcf3e6; --addink:#0b4f38; --del:#fbe3e1; --delink:#8a241c;
-  --sans:"Familjen Grotesk",system-ui,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+  --bg:#ffffff; --panel:#f4f5f7; --card:#ffffff; --ink:#16181d; --soft:#565c68; --line:#dfe2e7;
+  --accent:#2b59d9; --acc2:#9db6f7; --onacc:#ffffff; --mid:#c3c9d4; --art:#e9ecf2;
+  --tile:#e9ebf0; --bug:#e5604f;
+  --d:"Anybody","Arial Black",sans-serif; --t:"Instrument Sans",system-ui,"Segoe UI",sans-serif;
+  --pad:max(5vw,18px); --ease:cubic-bezier(.2,.8,.2,1);
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0e1714; --panel:#14211c; --ink:#e3ede8; --soft:#9db1a8; --line:#2a3b34;
-  --accent:#74d9ab; --add:#12392b; --addink:#b4efd2; --del:#40201e; --delink:#f6c0ba;
-}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 var(--sans)}
-.wrap{width:min(1040px,100%);margin:0 auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
-a{color:var(--accent);text-underline-offset:.2em}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
-h1,h2,h3{line-height:1.15;letter-spacing:-.015em;text-wrap:balance;margin:0}
-p{margin:0}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#121418; --panel:#191c21; --card:#20242a; --ink:#eceef2; --soft:#a7adb9; --line:#30353e;
+  --accent:#8fb0ff; --acc2:#4866b0; --onacc:#10131a; --mid:#4a515e; --art:#2a2f38;
+  --tile:#22262d; --bug:#f0796a;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--t);overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,68px)}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{position:fixed;inset:0 0 auto;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:9}
 
-nav{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;padding-block:1.4rem;font-size:1rem}
-nav a{color:var(--ink);text-decoration:none}
-nav a:hover{text-decoration:underline}
-nav .me{font-weight:700;margin-right:auto}
+nav{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:16px var(--pad);background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;padding-block:4px;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease)}
+nav a:hover{background-size:100% 2px}
+.mode{display:grid;place-items:center;width:44px;height:36px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+.mode svg{width:20px;height:20px;transition:transform .6s var(--ease)}
+.mode:hover svg{transform:rotate(30deg)}
+.mode .moon,[data-theme=dark] .mode .sun{display:none}
+[data-theme=dark] .mode .moon{display:block}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+nav .me{font:800 18px/1.2 var(--d);margin-right:auto}
 
-.hero{padding-block:clamp(2.5rem,7vw,5.5rem) clamp(3rem,7vw,5rem)}
-.hero h1{font-size:clamp(2.4rem,6.6vw,4.6rem);font-weight:700;max-width:15ch}
-.hero p{margin-top:1.4rem;max-width:56ch;font-size:1.15rem;color:var(--soft)}
-.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;border:1.5px solid var(--accent);font-weight:500;text-decoration:none}
-.btn.main{background:var(--accent);color:var(--bg)}
+.hero{min-height:calc(100svh - 67px);display:grid;grid-template-rows:auto minmax(220px,1fr)}
+.top{padding:clamp(20px,4vh,52px) var(--pad) 24px;display:grid;grid-template-columns:auto minmax(250px,1fr);gap:24px 48px;align-items:end}
+h1{font-size:clamp(40px,5.7vw,108px);line-height:.96}
+h1 .l{display:block;white-space:nowrap}
+h1 i{font-style:normal;display:inline-block;font-variation-settings:"wdth" var(--w,96),"wght" var(--g,800)}
+.js h1 i{animation:drop .9s var(--ease) both;animation-delay:calc(var(--n)*28ms)}
+@keyframes drop{from{transform:translateY(105%) rotate(14deg);opacity:0}}
+.intro p{max-width:40ch;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;border:2px solid currentColor;font-weight:600;text-decoration:none;transition:transform .3s var(--ease),background .3s,color .3s}
+.btn:hover{transform:translateY(-3px);background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.btn.main:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.field{position:relative;overflow:hidden}
+.field canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.hint{position:absolute;left:var(--pad);bottom:18px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:15px;pointer-events:none;max-width:calc(100% - 2*var(--pad))}
+.hint b{font-variant-numeric:tabular-nums}
 
-section{padding-block:clamp(2.75rem,6vw,4.5rem);border-top:1px solid var(--line)}
-section>h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
-.lead{color:var(--soft);max-width:60ch;margin-top:.7rem}
+.belt{border-block:1px solid var(--line);color:var(--soft);overflow:hidden;padding-block:16px}
+.belt div{display:flex;width:max-content;font:700 clamp(20px,2.6vw,32px)/1.2 var(--d)}
+.belt span{padding-right:48px;white-space:nowrap}
 
-.fixes{display:grid;gap:1.25rem;margin-top:2rem}
-.fix{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.fix header{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;justify-content:space-between;padding:1rem 1.25rem}
-.fix h3{font-size:1.2rem}
-.fix header span{color:var(--soft);font-size:.95rem}
-.row{display:grid;grid-template-columns:2.4rem 1fr;border-top:1px solid var(--line)}
-.row b{font:500 1.1rem/1.5 var(--mono);text-align:center;padding-block:.75rem}
-.row p{padding:.75rem 1.25rem .75rem 0}
-.del{background:var(--del);color:var(--delink)}
-.add{background:var(--add);color:var(--addink)}
-code{font:.92em var(--mono)}
+.work{background:var(--panel);position:relative}
+.pin{display:flex;flex-direction:column;justify-content:center;padding-block:clamp(56px,8vw,96px);overflow:clip}
+.pin h2{padding-inline:var(--pad)}
+.track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:32px var(--pad) 0;will-change:transform}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.art{height:230px;background:var(--art);position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.txt{padding:22px 24px 26px}
+.card h3{font-size:24px}
+.card p{margin-top:8px;color:var(--soft)}
+.card ul{margin-top:10px;padding-left:20px}
+.card li::marker{color:var(--accent)}
+.card .stack{font-weight:600;color:var(--accent)}
+.card .art svg{transition:transform .8s var(--ease)}
+.card:hover .art svg{transform:scale(1.06)}
+@media (min-width:1180px) and (min-height:610px) and (prefers-reduced-motion:no-preference){
+  .js .pin{position:sticky;top:67px;height:calc(100svh - 67px);padding-block:20px}
+  .js .pin h2{font-size:clamp(40px,7vh,68px)}
+  .js .track{display:flex;width:max-content;padding-top:20px}
+  .js .card{width:min(440px,36vw)}
+  .js .art{height:clamp(100px,calc(100svh - 500px),240px)}
+}
+.a1 rect,.a4 rect{fill:var(--accent);transform-box:fill-box;transform-origin:0 50%;animation:grow 3.6s var(--ease) infinite alternate}
+@keyframes grow{from{transform:scaleX(.18)}to{transform:scaleX(1)}}
+.a2 path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:16 22;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-38}}
+.a3 path{fill:none;stroke:var(--accent);stroke-width:5;stroke-dasharray:10 60;animation:beat 2.2s linear infinite}
+@keyframes beat{to{stroke-dashoffset:-140}}
+.a5 path{fill:none;stroke:var(--accent);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.09) rotate(5deg)}}
+.a5 circle{fill:var(--ink);animation:hop 1.8s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-9px)}}
+.a6 rect{animation:blink 4s steps(1) infinite}
+@keyframes blink{0%,100%{fill:var(--mid)}35%{fill:var(--accent)}70%{fill:var(--acc2)}}
 
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem;margin-top:1.5rem}
-.projects article{padding-block:1.5rem;border-top:1px solid var(--line);min-width:0}
-.projects article:first-child{grid-column:1/-1;border-top:0}
-.projects article:last-child:nth-child(even){grid-column:1/-1}
-.projects h3{font-size:1.3rem}
-.projects article:first-child h3{font-size:1.7rem}
-.meta{color:var(--soft);font-size:.98rem;margin-top:.25rem}
-.projects ul{margin:.8rem 0 0;padding-left:1.15rem;max-width:62ch}
-.projects li{margin-top:.25rem}
-.projects li::marker{color:var(--accent)}
-.stack{margin-top:.8rem;font:.88rem/1.5 var(--mono);color:var(--soft)}
+.life{padding:clamp(56px,8vw,112px) var(--pad);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px clamp(32px,6vw,96px)}
+.time{list-style:none;margin:36px 0 0;padding:0 0 0 34px;position:relative}
+.time::before,.time::after{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:4px;border-radius:2px;background:var(--line)}
+.time::after{background:var(--accent);transform:scaleY(var(--p,1));transform-origin:50% 0}
+.time li{position:relative;padding-bottom:26px}
+.time li::before{content:"";position:absolute;left:-34px;top:4px;width:20px;height:20px;border-radius:6px;background:var(--bg);border:5px solid var(--accent);z-index:1}
+.time li,dd{color:var(--soft)}
+.time b,dt{color:var(--ink)}
+.time b{display:block;font:700 20px/1.25 var(--d)}
+dl{margin-top:36px}
+dt{font:700 20px/1.25 var(--d)}
+dd{padding-bottom:20px}
+.js .up{transition:transform .8s var(--ease);transform:translateY(26px)}
+.js .up.in{transform:none}
 
-.two{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem}
-.two>*{min-width:0}
-dl{margin:1.5rem 0 0}
-dl div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding-block:.8rem;border-top:1px solid var(--line)}
-dl div:first-child{border-top:0}
-dt{color:var(--soft);font-variant-numeric:tabular-nums}
-dd{margin:0}
-dd span{display:block;color:var(--soft)}
-footer{border-top:1px solid var(--line);padding-block:3rem 4rem}
-footer h2{font-size:clamp(1.7rem,3.6vw,2.4rem);max-width:22ch}
-footer p{margin-top:1rem}
+footer{background:var(--panel);border-top:1px solid var(--line);padding:clamp(64px,10vw,140px) var(--pad) 48px}
+footer h2{font-size:clamp(48px,11vw,168px);line-height:.92}
+footer h2 i{font-style:normal;display:inline-block;font-variation-settings:"wdth" var(--w,96),"wght" var(--g,800)}
+footer .mail{color:var(--accent);display:inline-block;margin-top:28px;font-size:clamp(18px,2.4vw,30px);font-weight:600;overflow-wrap:anywhere}
+footer .links{display:flex;gap:24px;margin-top:20px;font-weight:600}
 
-@media (max-width:760px){
-  .projects,.two{grid-template-columns:1fr}
-  .two{gap:2.75rem}
-  dl div{grid-template-columns:1fr;gap:.1rem}
+@media (max-width:820px){
+  .top,.life{grid-template-columns:minmax(0,1fr)}
+  .track{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:clamp(28px,9.3vw,84px)}
+}
+@media (max-width:600px){
+  nav{padding-block:12px;gap:2px 18px;font-size:16px}
   nav .me{flex-basis:100%}
+  html{scroll-padding-top:88px}
+  .hero{min-height:calc(100svh - 89px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .up{transform:none}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="bar" aria-hidden="true"></div>
 <nav aria-label="Utama">
   <a class="me" href="#atas">Fajar Budi Kurniawan</a>
-  <a href="#perbaikan">Perbaikan</a>
   <a href="#proyek">Proyek</a>
   <a href="#riwayat">Riwayat</a>
   <a href="#kontak">Kontak</a>
+  <button class="mode" type="button" aria-label="Mode gelap" aria-pressed="false">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+  </button>
 </nav>
 
 <main id="atas">
-<div class="hero">
-  <h1>Membangun aplikasi web, lalu merawatnya.</h1>
-  <p>Saya Fajar, web developer PHP dan Laravel di Malang. Saya mengerjakan proyek web sejak 2019: menambah fitur, menelusuri bug, mengintegrasikan API, dan menyesuaikan laporan.</p>
-  <div class="cta">
-    <a class="btn main" href="#perbaikan">Lihat perbaikan bug</a>
-    <a class="btn" href="https://github.com/Jarbud">GitHub</a>
-    <a class="btn" href="https://linkedin.com/in/fajar-budi-kurniawan">LinkedIn</a>
+<section class="hero">
+  <div class="top">
+    <h1 data-split aria-label="Membangun aplikasi web, lalu merawatnya."><span class="l">Membangun</span><span class="l">aplikasi web,</span><span class="l">lalu merawatnya.</span></h1>
+    <div class="intro">
+      <p>Saya Fajar, web developer PHP dan Laravel di Malang. Sejak 2019 saya menambah fitur, menelusuri bug, mengintegrasikan API, dan menyesuaikan laporan.</p>
+      <div class="cta">
+        <a class="btn main" href="#proyek">Lihat proyek</a>
+        <a class="btn" href="https://github.com/Jarbud">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/fajar-budi-kurniawan">LinkedIn</a>
+      </div>
+    </div>
   </div>
-</div>
-
-<section id="perbaikan">
-  <h2>Masalah dan perbaikannya</h2>
-  <p class="lead">Empat kasus dari proyek yang saya kerjakan. Baris merah adalah masalahnya, baris hijau adalah perbaikannya.</p>
-  <div class="fixes">
-    <article class="fix">
-      <header><h3>Peserta bisa melebihi kuota</h3><span>Sistem e-learning ASN, Juli 2025</span></header>
-      <div class="row del"><b aria-label="Masalah">−</b><p>Pendaftaran langsung menyimpan peserta tanpa memeriksa kuota pelatihan.</p></div>
-      <div class="row add"><b aria-label="Perbaikan">+</b><p>Jumlah peserta dibandingkan dengan kuota sebelum disimpan, baik untuk pendaftaran satu per satu maupun penambahan massal.</p></div>
-    </article>
-    <article class="fix">
-      <header><h3>Pengguna terjebak di redirect loop</h3><span>SIBASIS, Agustus 2026</span></header>
-      <div class="row del"><b aria-label="Masalah">−</b><p>Middleware menggabungkan cek login dan cek peran, sehingga pengguna yang sudah login tetapi salah peran terus dialihkan.</p></div>
-      <div class="row add"><b aria-label="Perbaikan">+</b><p>Kedua pemeriksaan dipisah. Yang belum login ke halaman login, yang salah peran ke halaman sesuai perannya.</p></div>
-    </article>
-    <article class="fix">
-      <header><h3>Galat 500 di halaman admin</h3><span>SIBASIS, Agustus 2026</span></header>
-      <div class="row del"><b aria-label="Masalah">−</b><p>Nama route tidak konsisten, misalnya <code>admin.users</code> dan <code>admin.users.index</code>.</p></div>
-      <div class="row add"><b aria-label="Perbaikan">+</b><p>Semua nama route disamakan dengan konvensi resource, termasuk di controller, tampilan, dan menu.</p></div>
-    </article>
-    <article class="fix">
-      <header><h3>Aplikasi gagal jalan sebelum migrasi</h3><span>SIBASIS, Juli 2026</span></header>
-      <div class="row del"><b aria-label="Masalah">−</b><p>Service provider membaca tabel <code>site_settings</code> yang belum tentu ada.</p></div>
-      <div class="row add"><b aria-label="Perbaikan">+</b><p>Keberadaan tabel diperiksa dulu, dengan nilai kosong sebagai cadangan.</p></div>
-    </article>
+  <div class="field">
+    <canvas aria-hidden="true"></canvas>
+    <p class="hint">Klik kotak merah untuk memperbaikinya. Beres: <b id="n">0</b></p>
   </div>
 </section>
 
-<section id="proyek">
-  <h2>Proyek</h2>
-  <div class="projects">
-    <article>
-      <h3>Sistem E-Learning ASN</h3>
-      <p class="meta">Instansi pemerintah daerah, kerja tim, 2025. Masih digunakan sampai sekarang. Repo private.</p>
-      <ul>
-        <li>Modul pelatihan daring dan webinar: materi, tugas, kuis, peserta, dan penilaian.</li>
-        <li>Integrasi data pegawai dari API SIMPEG dan data sertifikat dari API SIASN.</li>
-        <li>Ekspor laporan Excel, impor peserta, dan notifikasi proses sertifikat.</li>
-      </ul>
-      <p class="stack">Laravel 10, MySQL, REST API</p>
-    </article>
-    <article>
-      <h3>Platform Analitik Media Sosial dan Website</h3>
-      <p class="meta">Aplikasi internal perusahaan, inisiatif sendiri, 2026. Dikembangkan dengan bantuan AI coding.</p>
-      <ul>
-        <li>Data dari API GA4, Search Console, YouTube, TikTok, Instagram, Facebook, dan Threads.</li>
-        <li>Sinkronisasi terjadwal dengan log, dashboard, dan ringkasan AI.</li>
-      </ul>
-      <p class="stack">Laravel 12, Livewire, MySQL, PHPUnit</p>
-    </article>
-    <article>
-      <h3>Sistem Pemeriksaan Kesehatan Mahasiswa</h3>
-      <p class="meta">2026. Repo private.</p>
-      <ul>
-        <li>Alur empat peran: mahasiswa, perawat, dokter, admin.</li>
-        <li>Ekspor PDF per fakultas secara bertahap, 50 data per berkas.</li>
-      </ul>
-      <p class="stack">Laravel 12, MySQL, Tailwind CSS</p>
-    </article>
-    <article>
-      <h3>Soilmap Sukodali</h3>
-      <p class="meta">Mandiri, 2026. Repo private.</p>
-      <ul>
-        <li>Peta lokasi profil tanah dengan endpoint JSON.</li>
-        <li>Kelola data dan foto profil tanah, serta impor CSV.</li>
-      </ul>
-      <p class="stack">Laravel 12, MySQL, Leaflet</p>
-    </article>
-    <article>
-      <h3>SIBASIS</h3>
-      <p class="meta">Sistem bimbingan tesis ITB Asia Malang, mandiri, 2026. Repo private.</p>
-      <ul>
-        <li>Panduan tesis, template dokumen, dan kumpulan prompt AI.</li>
-        <li>Akses terpisah untuk admin dan mahasiswa.</li>
-      </ul>
-      <p class="stack">Laravel 12, MySQL, Alpine.js</p>
-    </article>
-    <article>
-      <h3><a href="https://github.com/Jarbud/jadwal-dosen-s2">Jadwal Dosen S2</a></h3>
-      <p class="meta">2026. Kode terbuka.</p>
-      <ul>
-        <li>Data langsung dari Google Spreadsheet, termasuk baris tidak lengkap dan tanggal Indonesia.</li>
-        <li>Filter, statistik, serta ekspor Excel dan PDF.</li>
-      </ul>
-      <p class="stack">Laravel 12, Tailwind CSS, Alpine.js</p>
-    </article>
+<div class="belt" aria-hidden="true"><div id="belt"></div></div>
+
+<section class="work" id="proyek">
+  <div class="pin">
+    <h2>Proyek</h2>
+    <div class="track">
+      <article class="card"><div class="art a1" aria-hidden="true"></div><div class="txt"><h3>Sistem E-Learning ASN</h3><p>Instansi pemerintah daerah, kerja tim, 2025. Masih digunakan. Repo private.</p><ul><li>Modul pelatihan, webinar, tugas, kuis, dan penilaian</li><li>Integrasi API SIMPEG dan SIASN</li><li>Ekspor Excel dan impor peserta</li></ul><p class="stack">Laravel 10, MySQL, REST API</p></div></article>
+      <article class="card"><div class="art a2" aria-hidden="true"></div><div class="txt"><h3>Platform Analitik Media Sosial dan Website</h3><p>Aplikasi internal, inisiatif sendiri, 2026. Dikembangkan dengan bantuan AI coding.</p><ul><li>GA4, Search Console, YouTube, TikTok, Instagram, Facebook, Threads</li><li>Sinkronisasi terjadwal dan ringkasan AI</li></ul><p class="stack">Laravel 12, Livewire, MySQL, PHPUnit</p></div></article>
+      <article class="card"><div class="art a3" aria-hidden="true"></div><div class="txt"><h3>Sistem Pemeriksaan Kesehatan Mahasiswa</h3><p>2026. Repo private.</p><ul><li>Alur mahasiswa, perawat, dokter, dan admin</li><li>Ekspor PDF bertahap, 50 data per berkas</li></ul><p class="stack">Laravel 12, MySQL, Tailwind CSS</p></div></article>
+      <article class="card"><div class="art a5" aria-hidden="true"></div><div class="txt"><h3>Soilmap Sukodali</h3><p>Mandiri, 2026. Repo private.</p><ul><li>Peta profil tanah dengan endpoint JSON</li><li>Kelola data dan foto, impor CSV</li></ul><p class="stack">Laravel 12, MySQL, Leaflet</p></div></article>
+      <article class="card"><div class="art a4" aria-hidden="true"></div><div class="txt"><h3>SIBASIS</h3><p>Sistem bimbingan tesis ITB Asia Malang, mandiri, 2026. Repo private.</p><ul><li>Panduan tesis, template, dan kumpulan prompt AI</li><li>Akses terpisah untuk admin dan mahasiswa</li></ul><p class="stack">Laravel 12, MySQL, Alpine.js</p></div></article>
+      <article class="card"><div class="art a6" aria-hidden="true"></div><div class="txt"><h3><a href="https://github.com/Jarbud/jadwal-dosen-s2">Jadwal Dosen S2</a></h3><p>2026. Kode terbuka.</p><ul><li>Data langsung dari Google Spreadsheet</li><li>Filter, statistik, ekspor Excel dan PDF</li></ul><p class="stack">Laravel 12, Tailwind CSS, Alpine.js</p></div></article>
+    </div>
   </div>
 </section>
 
-<section id="riwayat">
-  <div class="two">
-    <div>
-      <h2>Riwayat</h2>
-      <dl>
-        <div><dt>2026 – sekarang</dt><dd>IT Support<span>Perusahaan swasta, Malang</span></dd></div>
-        <div><dt>2025 – sekarang</dt><dd>Web Developer Freelance<span>Mandiri dan bersama tim</span></dd></div>
-        <div><dt>2023 – 2026</dt><dd>Staff LPMI dan Publikasi Ilmiah<span>Pascasarjana ITB Asia Malang</span></dd></div>
-        <div><dt>2023</dt><dd>Web Developer Internship<span>PSIK FEB Universitas Brawijaya, <a href="https://github.com/Jarbud/inlislite">smart library</a></span></dd></div>
-        <div><dt>2019 – 2024</dt><dd>Web Developer (Freelance)<span>Banatech Indo, Malang</span></dd></div>
-        <div><dt>2021 – 2025</dt><dd>S1 Teknik Informatika, IPK 3,90<span>Institut Teknologi dan Bisnis Asia Malang</span></dd></div>
-        <div><dt>2016 – 2019</dt><dd>Rekayasa Perangkat Lunak<span>SMKN 5 Malang</span></dd></div>
-      </dl>
-    </div>
-    <div>
-      <h2>Keahlian</h2>
-      <dl>
-        <div><dt>Backend</dt><dd>PHP, Laravel, integrasi REST API</dd></div>
-        <div><dt>Database</dt><dd>MySQL</dd></div>
-        <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript, Tailwind CSS, Alpine.js</dd></div>
-        <div><dt>Tools</dt><dd>Git, GitHub, Composer</dd></div>
-        <div><dt>Hackathon</dt><dd>Juara 2 East Java KIM Hackathon 2023<span>Semifinalis Smart Hackathon 2018</span></dd></div>
-      </dl>
-    </div>
+<section class="life" id="riwayat">
+  <div>
+    <h2>Riwayat</h2>
+    <ul class="time">
+      <li class="up"><b>IT Support</b>Perusahaan swasta, Malang. 2026 sampai sekarang</li>
+      <li class="up"><b>Web Developer Freelance</b>Mandiri dan bersama tim. 2025 sampai sekarang</li>
+      <li class="up"><b>Staff LPMI dan Publikasi Ilmiah</b>Pascasarjana ITB Asia Malang. 2023–2026</li>
+      <li class="up"><b>S1 Teknik Informatika, IPK 3,90</b>Institut Teknologi dan Bisnis Asia Malang. 2021–2025</li>
+      <li class="up"><b>Web Developer (Freelance)</b>Banatech Indo, Malang. 2019–2024</li>
+      <li class="up"><b>Web Developer Internship</b>PSIK FEB Universitas Brawijaya, <a href="https://github.com/Jarbud/inlislite">smart library</a>. 2023</li>
+      <li class="up"><b>Rekayasa Perangkat Lunak</b>SMKN 5 Malang. 2016–2019</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Keahlian</h2>
+    <dl>
+      <dt>Backend</dt><dd>PHP, Laravel, integrasi REST API</dd>
+      <dt>Database</dt><dd>MySQL</dd>
+      <dt>Frontend</dt><dd>HTML, CSS, JavaScript, Tailwind CSS, Alpine.js</dd>
+      <dt>Tools</dt><dd>Git, GitHub, Composer</dd>
+      <dt>Hackathon</dt><dd>Juara 2 East Java KIM Hackathon 2023. Semifinalis Smart Hackathon 2018.</dd>
+    </dl>
   </div>
 </section>
 </main>
 
 <footer id="kontak">
-  <h2>Hubungi saya.</h2>
-  <p><a href="mailto:fajarbudi.kurniawan1@gmail.com">fajarbudi.kurniawan1@gmail.com</a></p>
+  <h2 data-split aria-label="Hubungi saya"><span class="l">Hubungi</span> <span class="l">saya</span></h2>
+  <a class="mail" href="mailto:fajarbudi.kurniawan1@gmail.com">fajarbudi.kurniawan1@gmail.com</a>
+  <div class="links"><a href="https://github.com/Jarbud">GitHub</a><a href="https://linkedin.com/in/fajar-budi-kurniawan">LinkedIn</a></div>
 </footer>
-</div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+let C = {};
+const paint = () => {
+  const g = getComputedStyle(document.documentElement), v = k => g.getPropertyValue('--' + k).trim();
+  C = { tile: v('tile'), fix: v('accent'), bug: v('bug'), bot: v('ink'), eye: v('bg') };
+};
+paint();
+
+/* huruf yang melebar saat didekati kursor */
+$$('[data-split] .l').forEach(l => {
+  const text = l.textContent;
+  l.setAttribute('aria-hidden', 'true');
+  l.textContent = '';
+  [...text].forEach(ch => {
+    const i = document.createElement('i');
+    i.textContent = ch === ' ' ? ' ' : ch;
+    l.append(i);
+  });
+});
+$$('[data-split]').forEach(h => {
+  const letters = $$('i', h);
+  letters.forEach((i, n) => i.style.setProperty('--n', n));
+  let wait = false;
+  h.addEventListener('pointermove', e => {
+    if (wait || calm.matches || e.pointerType !== 'mouse') return;
+    wait = true;
+    requestAnimationFrame(() => {
+      wait = false;
+      const pos = letters.map(i => i.getBoundingClientRect());
+      letters.forEach((i, k) => {
+        const d = Math.hypot(e.clientX - pos[k].x - pos[k].width / 2, e.clientY - pos[k].y - pos[k].height / 2);
+        const f = Math.max(0, 1 - d / 170);
+        i.style.setProperty('--w', 96 - f * 34);
+        i.style.setProperty('--g', 800 + f * 100);
+      });
+    });
+  });
+  h.addEventListener('pointerleave', () => letters.forEach(i => { i.style.removeProperty('--w'); i.style.removeProperty('--g'); }));
+});
+
+/* medan kotak: rusak lalu diperbaiki */
+const cv = $('canvas'), ctx = cv.getContext('2d');
+let W = 0, H = 0, S = 46, cols = 0, rows = 0, cells = [], bot = { x: 0, y: 0 }, mouse = null, done = 0, seen = true, raf = 0, last = 0, next = 600;
+const alive = () => cells.filter(c => c.s === 1);
+const centre = c => [c.x * S + S / 2, c.y * S + S / 2];
+function size() {
+  const r = cv.getBoundingClientRect(), q = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  cv.width = W * q; cv.height = H * q;
+  ctx.setTransform(q, 0, 0, q, 0, 0);
+  S = W < 600 ? 38 : 52;
+  cols = Math.ceil(W / S); rows = Math.ceil(H / S);
+  cells = [];
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) cells.push({ x, y, s: 0, t: 0 });
+  bot = { x: W * .55, y: H * .4 };
+  for (let k = 0; k < 7; k++) smash();
+  draw(0);
+}
+function smash() {
+  const free = cells.filter(c => c.s === 0 && c.y < rows - 1 - (rows > 4 ? 1 : 0));
+  const c = free[Math.floor(Math.random() * free.length)];
+  if (c) { c.s = 1; c.t = 0; }
+}
+function repair(c) {
+  c.s = 2; c.t = 0;
+  $('#n').textContent = ++done;
+}
+function draw(now) {
+  ctx.clearRect(0, 0, W, H);
+  for (const c of cells) {
+    const [cx, cy] = centre(c);
+    const wave = Math.sin(now / 900 + c.x * .42 + c.y * .65);
+    const near = mouse ? Math.max(0, 1 - Math.hypot(mouse.x - cx, mouse.y - cy) / 150) : 0;
+    let k = .62 + wave * .12 + near * .22, dx = 0, rot = 0, fill = C.tile;
+    if (c.s === 1) { k = .82; dx = Math.sin(now / 45 + c.x) * 2.2; rot = Math.sin(now / 160 + c.y) * .16; fill = C.bug; }
+    if (c.s === 2) { k = .62 + Math.max(0, 1 - c.t / 700) * .34; rot = Math.min(1, c.t / 500) * Math.PI / 2; fill = C.fix; }
+    const a = S * k;
+    ctx.save();
+    ctx.translate(cx + dx, cy);
+    ctx.rotate(rot);
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.roundRect(-a / 2, -a / 2, a, a, a * .24);
+    ctx.fill();
+    ctx.restore();
+    if (c.s === 2 && c.t < 800) {
+      ctx.strokeStyle = C.fix;
+      ctx.globalAlpha = 1 - c.t / 800;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, S * (.5 + c.t / 420), 0, 7);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+  ctx.fillStyle = C.bot;
+  ctx.beginPath(); ctx.arc(bot.x, bot.y, S * .34, 0, 7); ctx.fill();
+  ctx.fillStyle = C.eye;
+  const blink = now % 3400 < 130 ? .1 : 1;
+  for (const e of [-1, 1]) { ctx.beginPath(); ctx.ellipse(bot.x + e * S * .11, bot.y - 1, S * .05, S * .09 * blink, 0, 0, 7); ctx.fill(); }
+}
+function tick(now) {
+  const dt = Math.min(50, now - last); last = now;
+  cells.forEach(c => { if (c.s) c.t += dt; if (c.s === 2 && c.t > 4200) c.s = 0; });
+  const bugs = alive();
+  if (bugs.length) {
+    const t = bugs.reduce((a, b) => {
+      const [ax, ay] = centre(a), [bx, by] = centre(b);
+      return Math.hypot(ax - bot.x, ay - bot.y) < Math.hypot(bx - bot.x, by - bot.y) ? a : b;
+    });
+    const [tx, ty] = centre(t), d = Math.hypot(tx - bot.x, ty - bot.y), step = Math.min(d, dt * .19);
+    if (d > 1) { bot.x += (tx - bot.x) / d * step; bot.y += (ty - bot.y) / d * step; }
+    if (d < 5) repair(t);
+  }
+  if ((next -= dt) < 0) { if (alive().length < 9) smash(); next = 700 + Math.random() * 900; }
+  draw(now);
+  raf = requestAnimationFrame(tick);
+}
+function play() {
+  cancelAnimationFrame(raf);
+  if (seen && !calm.matches && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); }
+}
+const at = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+cv.addEventListener('pointermove', e => { mouse = at(e); });
+cv.addEventListener('pointerleave', () => { mouse = null; });
+cv.addEventListener('click', e => {
+  const p = at(e), hit = alive().find(c => { const [x, y] = centre(c); return Math.hypot(x - p.x, y - p.y) < S * .75; });
+  if (hit) { repair(hit); if (calm.matches) draw(0); }
+});
+const roField = new ResizeObserver(() => size());
+roField.observe(cv);
+const ioField = new IntersectionObserver(es => { seen = es[0].isIntersecting; play(); });
+ioField.observe(cv);
+document.addEventListener('visibilitychange', play);
+calm.addEventListener('change', play);
+
+/* mode gelap */
+const root = document.documentElement, mode = $('.mode');
+function show(theme) {
+  root.dataset.theme = theme;
+  mode.setAttribute('aria-pressed', theme === 'dark');
+  $('meta[name=theme-color]').content = theme === 'dark' ? '#121418' : '#ffffff';
+  paint();
+  draw(performance.now());
+}
+mode.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('tema', theme); } catch (e) {}
+  if (!document.startViewTransition || calm.matches) return show(theme);
+  const b = mode.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+  const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => show(theme)).ready.then(() => root.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] },
+    { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', e => {
+  let own = null;
+  try { own = localStorage.getItem('tema'); } catch (err) {}
+  if (!own) show(e.matches ? 'dark' : 'light');
+});
+show(root.dataset.theme);
+
+/* pita teknologi, kecepatannya ikut scroll */
+const words = ['PHP', 'Laravel', 'MySQL', 'REST API', 'JavaScript', 'Livewire', 'Alpine.js', 'Tailwind CSS', 'Git'];
+const belt = $('#belt');
+for (let k = 0; k < 4; k++) words.forEach(w => { const s = document.createElement('span'); s.textContent = w; belt.append(s); });
+let bx = 0, lastY = scrollY, push = 0;
+function roll() {
+  if (!calm.matches && !document.hidden) {
+    push = push * .92 + (scrollY - lastY) * .08; lastY = scrollY;
+    bx -= .7 + Math.abs(push);
+    const w = belt.scrollWidth / 4;
+    if (-bx >= w) bx += w;
+    belt.style.transform = `translateX(${bx}px)`;
+  }
+  requestAnimationFrame(roll);
+}
+roll();
+
+/* gambar tiap proyek */
+const svg = inner => `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">${inner}</svg>`;
+const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+$('.a1').innerHTML = svg(each(6, i => `<rect x="60" y="${34 + i * 30}" width="${[280, 210, 250, 160, 230, 190][i]}" height="16" rx="8" style="animation-delay:${-i * .5}s${i === 3 ? ';fill:var(--acc2)' : ''}"/>`));
+$('.a2').innerHTML = svg(each(7, i => `<path stroke="${['var(--accent)', 'var(--mid)', 'var(--acc2)'][i % 3]}" d="M-10 ${18 + i * 34} C150 ${18 + i * 34} 170 120 270 120"/>`) + '<circle cx="292" cy="120" r="38" fill="var(--ink)"/><path stroke="var(--accent)" d="M330 120H420"/><path d="M274 132l12-16 11 9 14-20" stroke="var(--bg)" style="stroke-dasharray:none;animation:none"/>');
+$('.a3').innerHTML = svg(`<path d="M0 130H90l16-46 26 92 22-66 14 20H400" style="stroke:var(--mid);stroke-dasharray:none;animation:none"/><path pathLength="140" d="M0 130H90l16-46 26 92 22-66 14 20H400"/>` + each(4, i => `<circle cx="${232 + i * 44}" cy="130" r="15" fill="${['var(--ink)', 'var(--accent)', 'var(--acc2)', 'var(--mid)'][i]}"/>`));
+$('.a4').innerHTML = svg(`<path d="M120 20h130l40 40v180H120z" fill="var(--card)"/><path d="M250 20v40h40z" fill="var(--mid)"/>` + each(5, i => `<rect x="146" y="${82 + i * 28}" width="${[118, 96, 110, 84, 104][i]}" height="11" rx="5" style="animation-delay:${-i * .6}s;fill:${i === 1 ? 'var(--acc2)' : 'var(--accent)'}"/>`));
+$('.a5').innerHTML = svg(each(6, i => `<path style="animation-delay:${-i * .6}s" d="M${200 - 34 * (i + 1)} 124c0-${22 * (i + 1)} ${30 * (i + 1)}-${30 * (i + 1)} ${40 * (i + 1)}-${18 * (i + 1)}s${32 * (i + 1)} ${26 * (i + 1)} ${6 * (i + 1)} ${34 * (i + 1)}-${46 * (i + 1)} ${10 * (i + 1)}-${46 * (i + 1)}-${16 * (i + 1)}z"/>`) + each(5, i => `<circle cx="${[200, 120, 285, 250, 150][i]}" cy="${[118, 84, 92, 176, 178][i]}" r="10" style="animation-delay:${-i * .4}s"/>`));
+$('.a6').innerHTML = svg(each(35, i => `<rect x="${44 + i % 7 * 46}" y="${26 + Math.floor(i / 7) * 40}" width="36" height="30" rx="7" fill="var(--mid)" style="animation-delay:${-(i * 37 % 40) / 10}s"/>`));
+
+/* muncul saat digulir */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
+$$('.up').forEach(el => io.observe(el));
+
+/* galeri mendatar, garis waktu, dan bilah kemajuan */
+const work = $('.work'), pin = $('.pin'), track = $('.track'), time = $('.time'), bar = $('.bar');
+const wide = matchMedia('(min-width:1180px) and (min-height:610px) and (prefers-reduced-motion:no-preference)');
+let far = 0;
+function measure() {
+  track.style.transform = '';
+  far = wide.matches ? Math.max(0, track.scrollWidth - innerWidth) : 0;
+  work.style.height = far ? pin.offsetHeight + far + 'px' : '';
+  move();
+}
+function move() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  if (far) {
+    const go = Math.min(far, Math.max(0, 67 - work.getBoundingClientRect().top));
+    track.style.transform = `translate3d(${-go}px,0,0)`;
+  }
+  const r = time.getBoundingClientRect();
+  time.style.setProperty('--p', calm.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * .75 - r.top) / r.height)));
+}
+let queued = false;
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; move(); }); } }, { passive: true });
+addEventListener('resize', measure);
+wide.addEventListener('change', measure);
+document.fonts.ready.then(measure);
+/* fokus keyboard ke kartu yang belum terlihat */
+$('.track').addEventListener('focusin', e => {
+  if (!far) return;
+  const card = e.target.closest('.card');
+  scrollTo({ top: work.offsetTop - 67 + Math.min(far, Math.max(0, card.offsetLeft - 80)) });
+});
+measure();
+}
+</script>
 </body>
 </html>
